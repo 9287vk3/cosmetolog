@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>BeautyLux | Косметологический кабинет - Профессиональный уход за лицом и телом</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fefaf7;
+            color: #2e2a28;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(255, 248, 242, 0.95);
+            backdrop-filter: blur(6px);
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            border-bottom: 1px solid #f0e3da;
+        }
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #b45f3b;
+        }
+        .logo span {
+            color: #cc8e6b;
+            font-weight: 400;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #3a2c26;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: #b45f3b;
+        }
+        .btn-nav {
+            background: #b45f3b;
+            color: white;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .btn-nav:hover {
+            background: #9b4e2c;
+            transform: scale(0.97);
+        }
+        /* Hero */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 0 70px;
+            gap: 40px;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-badge {
+            background: #f3e5dc;
+            display: inline-block;
+            padding: 5px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #b45f3b;
+            margin-bottom: 20px;
+        }
+        .hero-content h1 {
+            font-size: 3.4rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #2a241f;
+        }
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #5e4b3f;
+            margin-bottom: 30px;
+            max-width: 90%;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin: 28px 0 32px;
+        }
+        .stat-item h3 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #b45f3b;
+        }
+        .btn-primary {
+            background: #b45f3b;
+            border: none;
+            padding: 14px 38px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 8px 18px rgba(180,95,59,0.25);
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background: #9b4e2c;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 22px rgba(180,95,59,0.3);
+        }
+        .hero-image {
+            flex: 1;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 30px 35px -20px rgba(0,0,0,0.2);
+        }
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: 0.3s;
+        }
+        /* Services Section */
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #2e2a28;
+        }
+        .section-sub {
+            text-align: center;
+            color: #7f6a5c;
+            max-width: 650px;
+            margin: 0 auto 50px;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 35px;
+            margin: 50px 0;
+        }
+        .service-card {
+            background: white;
+            border-radius: 28px;
+            padding: 32px 22px;
+            text-align: center;
+            transition: all 0.25s;
+            box-shadow: 0 12px 26px -12px rgba(0,0,0,0.05);
+            border: 1px solid #f5ede7;
+        }
+        .service-card i {
+            font-size: 2.7rem;
+            color: #cc8e6b;
+            margin-bottom: 20px;
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+        .service-card p {
+            color: #6a574b;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #e7d5cb;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+        }
+        /* Price block */
+        .price-block {
+            background: linear-gradient(135deg, #fff6f0 0%, #feefe6 100%);
+            border-radius: 48px;
+            padding: 45px 40px;
+            margin: 70px 0;
+        }
+        .price-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        .price-item {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            border-radius: 28px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 8px 14px rgba(0,0,0,0.02);
+        }
+        .price-item h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #b45f3b;
+            margin: 12px 0;
+        }
+        /* About / Expert */
+        .about-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            align-items: center;
+            margin: 60px 0;
+        }
+        .about-img {
+            flex: 1;
+            border-radius: 40px;
+            overflow: hidden;
+        }
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .about-text {
+            flex: 1;
+        }
+        .about-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            margin-top: 25px;
+            font-size: 1.2rem;
+            color: #b45f3b;
+        }
+        /* Form CTA */
+        .cta-form {
+            background: #2e2a28;
+            border-radius: 42px;
+            padding: 55px 40px;
+            margin: 70px 0;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cta-left {
+            flex: 1;
+        }
+        .cta-left h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+        .cta-left p {
+            opacity: 0.8;
+        }
+        .form-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .form-group input {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 60px;
+            border: none;
+            font-size: 1rem;
+            background: #fff;
+            min-width: 180px;
+        }
+        .form-group button {
+            background: #b45f3b;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .form-group button:hover {
+            background: #cf7a52;
+        }
+        small {
+            display: block;
+            margin-top: 12px;
+            font-size: 0.7rem;
+            opacity: 0.7;
+        }
+        /* Testimonials */
+        .testimonials {
+            margin: 70px 0;
+        }
+        .testimonial-grid {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .testi-card {
+            background: white;
+            border-radius: 28px;
+            padding: 30px;
+            width: 320px;
+            box-shadow: 0 15px 30px -15px rgba(0,0,0,0.05);
+            border: 1px solid #f0e0d6;
+        }
+        .testi-card i {
+            color: #cc8e6b;
+            font-size: 1.8rem;
+            opacity: 0.6;
+            margin-bottom: 15px;
+        }
+        .testi-card p {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #3f322b;
+        }
+        .client-name {
+            font-weight: 700;
+            margin-top: 10px;
+        }
+        /* Map and contact */
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            background: #fff9f5;
+            border-radius: 44px;
+            padding: 40px;
+            margin: 40px 0 60px;
+        }
+        .contact-details {
+            flex: 1;
+        }
+        .contact-details i {
+            margin-right: 12px;
+            color: #b45f3b;
+            width: 26px;
+        }
+        .contact-details p {
+            margin: 18px 0;
+            font-size: 1rem;
+        }
+        .map {
+            flex: 1;
+            background: #e2d3ca;
+            border-radius: 28px;
+            overflow: hidden;
+            min-height: 220px;
+        }
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        footer {
+            text-align: center;
+            padding: 35px 0;
+            border-top: 1px solid #e6dbd2;
+            color: #8a7668;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 780px) {
+            .hero-content h1 { font-size: 2.3rem; }
+            .nav-links { display: none; }
+            .btn-nav { display: inline-block; } /* simplified mobile - we keep but hide links, but nav stays simple */
+            .nav-bar { justify-content: space-between; }
+            .hero-stats { flex-wrap: wrap; gap: 16px; }
+            .container { padding: 0 20px; }
+            .cta-form { flex-direction: column; text-align: center; }
+            .form-group { flex-direction: column; }
+        }
+        /* extra mobile menu fallback: show simple */
+        @media (max-width: 600px) {
+            .nav-links { display: none; }
+            .btn-nav { display: block; }
+        }
+        button, .btn-primary, .btn-nav { cursor: pointer; }
+        .success-message { background: #d4edda; color: #155724; padding: 8px; border-radius: 40px; text-align: center; margin-top: 12px; display: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="nav-bar">
+            <div class="logo">Beauty<span>Lux</span></div>
+            <ul class="nav-links">
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#prices">Цены</a></li>
+                <li><a href="#about">О кабинете</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+            <a href="#contact-form" class="btn-nav">Записаться</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <!-- Hero -->
+        <div class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">✨ Профессиональный косметологический кабинет</div>
+                <h1>Преображение, которое вы заслуживаете</h1>
+                <p>Инновационные методики, премиальная космецевтика и уютная атмосфера. Ваша красота — наша миссия.</p>
+                <div class="hero-stats">
+                    <div class="stat-item"><h3>5+ лет</h3><p>Опыта работы</p></div>
+                    <div class="stat-item"><h3>1200+</h3><p>Довольных клиентов</p></div>
+                    <div class="stat-item"><h3>15+</h3><p>Сертификатов</p></div>
+                </div>
+                <button class="btn-primary" id="heroBtn">Получить консультацию →</button>
+            </div>
+            <div class="hero-image">
+                <img src="https://placehold.co/600x500/f9ede5/b45f3b?text=Косметология+эстетика" alt="Косметологический кабинет интерьер">
+                <!-- In real project use actual image, but placeholder works -->
+            </div>
+        </div>
+
+        <!-- Services section -->
+        <div id="services">
+            <h2 class="section-title">Наши процедуры</h2>
+            <div class="section-sub">Индивидуальный подход и передовые технологии для здоровья и молодости вашей кожи</div>
+            <div class="services-grid">
+                <div class="service-card"><i class="fas fa-hand-sparkles"></i><h3>Чистка лица</h3><p>Ультразвуковая + механическая. Глубокое очищение без дискомфорта.</p></div>
+                <div class="service-card"><i class="fas fa-smile"></i><h3>Биоревитализация</h3><p>Гиалуроновая кислота для интенсивного увлажнения и упругости.</p></div>
+                <div class="service-card"><i class="fas fa-feather-alt"></i><h3>Массаж лица</h3><p>Буккальный, скульптурный — лифтинг-эффект и расслабление.</p></div>
+                <div class="service-card"><i class="fas fa-sun"></i><h3>Пилинги</h3><p>Поверхностные и срединные. Обновление кожи, выравнивание тона.</p></div>
+                <div class="service-card"><i class="fas fa-droplet"></i><h3>Мезотерапия</h3><p>Коктейли витаминов для сияния и борьбы с пигментацией.</p></div>
+                <div class="service-card"><i class="fas fa-clock"></i><h3>Уходы по типу кожи</h3><p>Индивидуальные программы для жирной, сухой и возрастной кожи.</p></div>
+            </div>
+        </div>
+
+        <!-- Price block -->
+        <div id="prices" class="price-block">
+            <h2 class="section-title" style="text-align:left; margin-bottom: 10px;">Прайс-лист</h2>
+            <div class="section-sub" style="text-align:left; margin-bottom: 25px;">Доступная премиальность. Прозрачные цены.</div>
+            <div class="price-flex">
+                <div class="price-item"><h4>Комплексная чистка</h4><div class="price">3 900 ₽</div><p>Комбинированная + атравматичная</p></div>
+                <div class="price-item"><h4>Биоревитализация</h4><div class="price">6 500 ₽</div><p>1 процедура / препарат Ial-System</p></div>
+                <div class="price-item"><h4>Массаж лица</h4><div class="price">2 500 ₽</div><p>Классический / скульптурный 60 мин</p></div>
+                <div class="price-item"><h4>Химический пилинг</h4><div class="price">3 200 ₽</div><p>Поверхностный (JP, Medicube)</p></div>
+                <div class="price-item"><h4>Уход "Anti-age"</h4><div class="price">4 200 ₽</div><p>Сыворотки + массаж + маска</p></div>
+            </div>
+            <p style="margin-top: 28px; text-align:center; font-size:0.9rem;">* Акция: первый визит – скидка 15% на любую процедуру</p>
+        </div>
+
+        <!-- About / Expert -->
+        <div id="about" class="about-wrap">
+            <div class="about-img">
+                <img src="https://placehold.co/500x600/f4e9e0/b45f3b?text=Косметолог+Екатерина" alt="Косметолог эксперт">
+            </div>
+            <div class="about-text">
+                <h2>Екатерина Власова</h2>
+                <p>Врач-косметолог, стаж более 8 лет. Постоянный участник международных конгрессов по эстетической медицине. Создаю естественные результаты, бережно и безопасно. Использую только сертифицированные препараты и инновационные протоколы.</p>
+                <p>Моя философия: красота — это здоровье кожи и гармония. Каждая процедура подбирается индивидуально, с учётом анатомии и текущего состояния.</p>
+                <div class="signature">Екатерина Власова, основатель BeautyLux</div>
+            </div>
+        </div>
+
+        <!-- CTA Form block -->
+        <div id="contact-form" class="cta-form">
+            <div class="cta-left">
+                <h2>Запишитесь на бесплатную консультацию</h2>
+                <p>Обсудим ваши задачи, подберем уход или процедуры — оставим заявку, и я перезвоню в течение 30 минут.</p>
+            </div>
+            <div style="flex: 1;">
+                <form id="leadForm">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Ваше имя" required>
+                        <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required>
+                        <button type="submit" id="submitBtn">Отправить →</button>
+                    </div>
+                    <small>Нажимая кнопку, вы соглашаетесь с политикой обработки данных.</small>
+                    <div id="formSuccess" class="success-message">✔ Спасибо! Мы свяжемся с вами в ближайшее время.</div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="testimonials">
+            <h2 class="section-title">Отзывы клиентов</h2>
+            <div class="testimonial-grid">
+                <div class="testi-card"><i class="fas fa-quote-left"></i><p>“После курса биоревитализации кожа просто сияет! Екатерина очень чуткий специалист, объяснила每一步. Кабинет стильный и чистый. Рекомендую 100%”</p><div class="client-name">— Анна, 34 года</div></div>
+                <div class="testi-card"><i class="fas fa-quote-left"></i><p>“Делала скульптурный массаж лица — эффект заметен сразу! Очень расслабляющая атмосфера. Процветания кабинету!”</p><div class="client-name">— Марина, 29 лет</div></div>
+                <div class="testi-card"><i class="fas fa-quote-left"></i><p>“Лучший косметолог в городе. Результат превзошел ожидания, подход индивидуальный. Теперь только к Екатерине!”</p><div class="client-name">— Ольга, 41 год</div></div>
+            </div>
+        </div>
+
+        <!-- Contact + map -->
+        <div id="contacts" class="contact-info">
+            <div class="contact-details">
+                <h3 style="margin-bottom: 20px;">Наш кабинет</h3>
+                <p><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Тверская, д. 12, БЦ «Престиж», 4 этаж, оф. 408</p>
+                <p><i class="fas fa-phone-alt"></i> +7 (495) 123-45-67</p>
+                <p><i class="fab fa-whatsapp"></i> +7 (916) 888-77-66 (WhatsApp, Telegram)</p>
+                <p><i class="far fa-clock"></i> Пн-Пт: 10:00 - 21:00, Сб: 11:00 - 18:00, Вс: выходной</p>
+                <p><i class="fas fa-envelope"></i> info@beautylux.ru</p>
+            </div>
+            <div class="map">
+                <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A6e753c676eec82ec8a2d6adbf9a6a2a788c670a54ecc57e16b74a1c3f881e6b1&amp;source=constructor" width="100%" height="100%" frameborder="0"></iframe>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2025 BeautyLux — Косметологический кабинет премиум-класса. Лицензия ЛО-77-01-123456. Забота о вашей красоте.</p>
+    </div>
+</footer>
+
+<script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if(targetId === "#") return;
+            const target = document.querySelector(targetId);
+            if(target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // Hero button scroll to contact form
+    const heroBtn = document.getElementById('heroBtn');
+    if(heroBtn) {
+        heroBtn.addEventListener('click', () => {
+            const formSection = document.getElementById('contact-form');
+            if(formSection) formSection.scrollIntoView({ behavior: 'smooth' });
+        });
+    }
+
+    // Form handling with simple validation & success message
+    const form = document.getElementById('leadForm');
+    const successDiv = document.getElementById('formSuccess');
+    if(form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('name');
+            const phoneInput = document.getElementById('phone');
+            let isValid = true;
+            if(!nameInput.value.trim()) {
+                nameInput.style.border = "1px solid #d9534f";
+                isValid = false;
+            } else {
+                nameInput.style.border = "none";
+            }
+            const phoneRegex = /^[\+\d\s\(\)\-]{6,20}$/;
+            if(!phoneInput.value.trim() || !phoneRegex.test(phoneInput.value.trim())) {
+                phoneInput.style.border = "1px solid #d9534f";
+                isValid = false;
+            } else {
+                phoneInput.style.border = "none";
+            }
+            if(isValid) {
+                // имитация отправки - показать успех и очистить поля
+                successDiv.style.display = "block";
+                nameInput.value = '';
+                phoneInput.value = '';
+                setTimeout(() => {
+                    successDiv.style.display = "none";
+                }, 4000);
+                // можно добавить реальную отправку на почту или CRM, но для лендинга достаточно демо.
+                console.log("Заявка отправлена:", nameInput.value, phoneInput.value);
+            } else {
+                alert("Пожалуйста, заполните имя и корректный номер телефона");
+            }
+        });
+    }
+    // Add simple hover placeholder for phone beauty
+    const phoneField = document.getElementById('phone');
+    if(phoneField) phoneField.placeholder = "+7 999 123-45-67";
+</script>
+</body>
+</html>
